@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>MA YouTube Music Cookie Sync options</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>MA YouTube Music Cookie Sync</h1>
+
+  <div class="warning">
+    <strong>Use a dedicated container.</strong> Sign in to YouTube once inside a Firefox container that you never otherwise browse YouTube in.
+    If the extension shares the session you use every day, Google rotates it and Music Assistant breaks again.
+  </div>
+
+  <h2>Music Assistant</h2>
+  <label for="maUrl">Server URL</label>
+  <input type="url" id="maUrl" placeholder="https://music.example.com" autocomplete="off">
+  <p class="hint">The https URL you open Music Assistant at. The websocket is derived from it. Saving asks Firefox for permission to talk to this host.</p>
+
+  <label for="token">Long-lived API token</label>
+  <input type="password" id="token" autocomplete="off" placeholder="Paste the token">
+  <p class="hint">Stored only in this browser profile. Tokens last one year and do not renew themselves; mint a new one with tools/mint_token.py or in the Music Assistant web UI.</p>
+
+  <h2>Cookie source</h2>
+  <label for="container">Firefox container</label>
+  <select id="container"></select>
+  <p class="hint">Only cookies from this container are ever read. Create one under Settings, Tabs, Enable Container Tabs if you do not have one yet.</p>
+
+  <label class="checkbox">
+    <input type="checkbox" id="allowDefaultStore">
+    <span>I understand the risk and want to sync from the default store (no container). Not recommended.</span>
+  </label>
+
+  <details>
+    <summary>Advanced</summary>
+    <label for="usernameOverride">Username override</label>
+    <input type="text" id="usernameOverride" autocomplete="off" placeholder="Leave blank to keep the one Music Assistant already has">
+    <p class="hint">The Google account e-mail. Normally Music Assistant returns the current one and this stays blank.</p>
+
+    <label for="instanceId">Provider instance id</label>
+    <input type="text" id="instanceId" autocomplete="off" placeholder="Leave blank to detect it automatically">
+    <p class="hint">Only needed if Music Assistant has more than one YouTube Music provider. It looks like ytmusic--AbCd1234 and appears in the provider settings URL.</p>
+
+    <label for="poTokenServerUrl">PO token server URL override</label>
+    <input type="text" id="poTokenServerUrl" autocomplete="off" placeholder="Leave blank to keep the current value">
+
+    <label for="previewItemId">Preview video id for the connection test</label>
+    <input type="text" id="previewItemId" autocomplete="off">
+  </details>
+
+  <div class="row">
+    <button id="save">Save</button>
+    <button id="test" class="secondary">Test connection</button>
+    <button id="syncNow" class="secondary">Sync now</button>
+  </div>
+  <div id="status" class="status" hidden></div>
+
+  <footer>Powered by <a href="https://coria.ai" target="_blank" rel="noopener">Coria</a></footer>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

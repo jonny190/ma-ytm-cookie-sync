@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "MA YouTube Music Cookie Sync",
+  "version": "0.2.0",
+  "description": "Pushes YouTube cookies from a dedicated Firefox container into Music Assistant so yt-dlp keeps working after Google rotates them.",
+  "homepage_url": "https://github.com/jonny190/ma-ytm-cookie-sync",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ma-ytm-cookie-sync@jonny190.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["authenticationInfo"]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": ["cookies", "storage", "alarms", "contextualIdentities"],
+  "host_permissions": ["*://*.youtube.com/*", "*://*.google.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "MA YouTube Music Cookie Sync",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon.svg",
+      "96": "icons/icon.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

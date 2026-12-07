@@ -1,0 +1,22 @@
+{
+  "slug": "ma-ytm-cookie-sync",
+  "summary": {
+    "en-US": "Keeps the YouTube Music provider in your own Music Assistant server signed in, by pushing YouTube cookies from one dedicated Firefox container whenever Google rotates them."
+  },
+  "description": {
+    "en-US": "Music Assistant's YouTube Music provider streams through yt-dlp using your YouTube cookies. Google rotates those cookies every few weeks, and playback then fails with \"Sign in to confirm you're not a bot\" until you paste fresh ones in. This add-on does that for you.\n\n<b>How it works</b>\nYou sign in to YouTube once inside a dedicated Firefox container and never browse YouTube there again. The add-on watches that container's YouTube and Google cookies and, when they change, pushes them into your Music Assistant server through the provider's own reconfigure flow. It then asks Music Assistant for a short track preview to prove playback works. A daily check catches anything missed, and a \"Sync now\" button is in the toolbar popup.\n\n<b>Why a separate container</b>\nIf Music Assistant and your everyday browsing share one Google session, every rotation in the browser breaks the copy Music Assistant holds. A container that nothing else uses keeps the two apart, so the add-on refuses to read your normal cookie store unless you tick an override.\n\n<b>You will need</b>\n<ul><li>A Music Assistant server (2.x) with the YouTube Music provider added</li><li>A long-lived access token from your Music Assistant profile</li><li>Firefox on desktop with Container Tabs turned on</li></ul>\n\n<b>Privacy</b>\nCookies go only to the Music Assistant address you enter, and nowhere else. There is no telemetry. The add-on stores your server address, token and a hash of the last cookie set in your Firefox profile; the cookies themselves are never stored or logged.\n\n<b>Permissions</b>\nCookies and containers: to read YouTube and Google sign-in cookies from the container you choose. Access to youtube.com and google.com: to watch those cookies for changes. Access to your Music Assistant address: requested when you save the options, to talk to your server and check playback. Alarms and storage: for the debounce timer, daily check and your settings.\n\nThis is an independent project and is not affiliated with Google, YouTube or Music Assistant. Source code: https://github.com/jonny190/ma-ytm-cookie-sync"
+  },
+  "categories": [
+    "photos-music-videos"
+  ],
+  "support_url": {
+    "en-US": "https://github.com/jonny190/ma-ytm-cookie-sync/issues"
+  },
+  "version": {
+    "license": "MIT",
+    "release_notes": {
+      "en-US": "First public release. The YouTube Music provider is now detected automatically, so most people only need to enter the server address, a token and the container."
+    },
+    "approval_notes": "Thanks for reviewing. Some context that should help:\n\n- Purpose: the user runs their own Music Assistant server (open source home media server). Its YouTube Music provider needs the user's YouTube cookies. This add-on copies them from one Firefox container the user picks into that server, using the server's documented websocket API (config/providers/reconfigure, config/flows/submit).\n- Data flow: cookies are sent only to the server URL the user types into the options page. No other network destinations, no telemetry, no remote code. Declared as authenticationInfo in data_collection_permissions.\n- cookies and contextualIdentities: read youtube.com and google.com cookies from the chosen container only. The default store is refused unless the user ticks an explicit override (see extension/lib/store.js).\n- optional_host_permissions https://*/* and http://*/*: the user's server can be on any host, so the add-on requests just that one origin at runtime from the options page when the user clicks Save (extension/options.js). It is needed for the websocket and to fetch an audio preview from the server, which sends no CORS headers.\n- No build step: the submitted files are the source as written, plain ES modules. Unit tests in the public repo (npm install && npm test) cover cookie selection, the container rule, hashing and the sync flow against a scripted fake server.\n- Testing end to end needs a Music Assistant server with the YouTube Music provider and a signed-in YouTube account. Without one, the options page \"Test connection\" will report a clear connection error, which is the expected behaviour."
+  }
+}

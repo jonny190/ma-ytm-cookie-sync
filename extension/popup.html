@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>MA YouTube Music Cookie Sync</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="popup">
+  <h1>Cookie sync</h1>
+  <dl>
+    <dt>Server</dt><dd id="server">-</dd>
+    <dt>Container</dt><dd id="container">-</dd>
+    <dt>Last push</dt><dd id="lastPush">-</dd>
+    <dt>Last attempt</dt><dd id="lastAttempt">-</dd>
+    <dt>Next check</dt><dd id="nextCheck">-</dd>
+  </dl>
+  <div id="result" class="status" hidden></div>
+  <div class="row">
+    <button id="sync">Sync now</button>
+    <button id="options" class="secondary">Options</button>
+  </div>
+  <footer>Powered by <a href="https://coria.ai" target="_blank" rel="noopener">Coria</a></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

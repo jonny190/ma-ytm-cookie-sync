@@ -1,0 +1,21 @@
+{
+  "name": "ma-ytm-cookie-sync",
+  "version": "0.2.0",
+  "description": "Firefox extension that pushes YouTube cookies from a dedicated container into Music Assistant",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "web-ext lint --source-dir extension",
+    "build": "web-ext build --source-dir extension --overwrite-dest",
+    "run": "web-ext run --source-dir extension",
+    "sign": "web-ext sign --source-dir extension --channel listed --amo-metadata amo-metadata.json",
+    "sign:unlisted": "web-ext sign --source-dir extension --channel unlisted"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4",
+    "web-ext": "^8.9.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+web-ext-artifacts/
+coverage/
+
+# Secrets and test material: never commit tokens or cookies
+*.token
+*token*.txt
+*.cookie
+*cookie*.txt
+cookies.txt
+.env
+.env.*
+!.env.example
+
+# Editor and OS noise
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# web-ext signing state, local to each machine
+.amo-upload-uuid
